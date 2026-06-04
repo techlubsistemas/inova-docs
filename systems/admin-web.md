@@ -50,8 +50,12 @@ Painel desktop de cadastro, planejamento e relatórios.
 |---|---|
 | `/usuarios` | Workers + Administradores (cria + reissue temp password) |
 | `/parametros` | CRUD genérico de 30 lookups (priority, manufacturer, etc.) |
+| `/empresas` | Gestão de empresas e **módulos contratados** por empresa (super admin only) |
 | `/configuracoes` | UI estática (sem handlers reais) |
 | `/apk-manager` | Upload de APK (super admin only) |
+
+O menu lateral e o acesso às rotas refletem os **módulos contratados** da empresa
+(ver "Controle de acesso por módulo" abaixo).
 
 ## Arquitetura de contexts
 
@@ -59,8 +63,9 @@ Painel desktop de cadastro, planejamento e relatórios.
 AuthProvider
   ApiContextProvider
     CompanyProvider
-      LookupProvider
-        {children}
+      EntitlementProvider
+        LookupProvider
+          {children}
 ```
 
 | Context | Responsabilidade |
@@ -68,7 +73,21 @@ AuthProvider
 | `AuthContext` | Token + signIn/signOut |
 | `ApiContext` | `GetAPI`, `PostAPI`, `PutAPI`, `PatchAPI`, `DeleteAPI` (axios wrappers) |
 | `CompanyContext` | Multi-tenancy. `selectedCompanyId`, `isSuperAdmin`, `effectiveCompanyId` |
+| `EntitlementContext` | Módulos contratados. Busca `GET /entitlement/me` e expõe `hasModule(m)` |
 | `LookupContext` | Registry central de 34 lookups com lazy fetch + cache por (key, companyId). Expõe `useLookup(key)` |
+
+## Controle de acesso por módulo
+
+O painel reflete os **módulos contratados** da empresa (ver
+[overview/modulos-contratados.md](../overview/modulos-contratados.md)):
+
+- O **menu lateral** oculta itens cujo módulo não está contratado.
+- O **`ModuleRouteGuard`** (no layout do dashboard) bloqueia o acesso por URL
+  direta a uma rota de módulo não contratado e redireciona para a primeira rota
+  disponível.
+- O item **Dashboard** está associado ao módulo `DASHBOARD`.
+
+A trava efetiva é do backend (`403`); aqui é experiência de uso.
 
 ## Componentes-chave
 

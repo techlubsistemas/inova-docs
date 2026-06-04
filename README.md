@@ -11,6 +11,7 @@ aqui é mantido em paralelo ao código e atualizado a cada release significativa
 | **Desenvolvedor novo no time** | [`guides/developer/onboarding.md`](./guides/developer/onboarding.md) |
 | **DevOps / responsável por deploy** | [`guides/operations/`](./guides/operations/) |
 | **Arquiteto avaliando o sistema** | [`overview/architecture.md`](./overview/architecture.md) |
+| **Entender os módulos contratados** | [`overview/modulos-contratados.md`](./overview/modulos-contratados.md) |
 | **Quer integrar via API** | [`api-reference/`](./api-reference/) |
 
 ## Estrutura

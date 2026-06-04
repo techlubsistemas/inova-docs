@@ -85,12 +85,18 @@ SessionProvider
     SyncProvider
       ApiContextProvider
         GeneralContextProvider
-          ModelsContextProvider
-            ActionSheetProvider
-              BaseEquipmentFieldsProvider
-                LookupTablesProvider
-                  {App}
+          EntitlementProvider
+            ModelsContextProvider
+              ActionSheetProvider
+                BaseEquipmentFieldsProvider
+                  LookupTablesProvider
+                    {App}
 ```
+
+`EntitlementProvider` busca `GET /entitlement/me` e expõe `hasModule(m)`. A home
+só apresenta os cadastros quando `CADASTROS` está contratado; caso contrário,
+exibe um aviso de módulo não contratado. A trava efetiva é do backend (`403`).
+Ver [overview/modulos-contratados.md](../overview/modulos-contratados.md).
 
 ## Cadastros — referência cruzada
 

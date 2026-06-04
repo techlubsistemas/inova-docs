@@ -25,6 +25,10 @@ src/modules/
 │                  content, glossary, health, leads, public, sectors,
 │                  settings, tracking)
 ├── company/       empresas
+├── dashboard/     indicadores (KPIs)
+├── entitlement/   módulos contratados por empresa (gestão dos entitlements)
+├── oil-analysis/  coleta e análise de amostras de óleo
+├── training/      treinamentos (catálogo + execução pelo worker)
 ├── file/          upload genérico para R2 (POST /file, auth required)
 ├── layout/        área, setor, equipamento, set/subset/cip, lookups operacionais
 │                  (~30 controllers de entidade)
@@ -78,6 +82,8 @@ DELETE /:entity?:plural=     Deletar (query param com IDs separados por vírgula
 | `POST /file` | Upload de arquivo (200MB max). Retorna `{ url, fullUrl }`. **Requer auth.** |
 | `POST /sync/batch` | Drena outbox dos apps mobile offline (ver `decisions/005-offline-first.md`) |
 | `GET /sync/bootstrap` | Dump inicial de dados para apps recém-instalados |
+| `GET /entitlement/me` | Módulos contratados da empresa (super admin informa `?companyId=`) |
+| `PUT /entitlement/:companyId` | Define os módulos contratados de uma empresa (super admin) |
 
 ## Multi-tenancy (companyId resolution)
 
@@ -96,6 +102,26 @@ if (!finalCompanyId || finalCompanyId === 'admin') {
 
 - **Admin de empresa:** `companyId` vem do JWT, ignora valor do body/query (segurança)
 - **Super admin:** `companyId` precisa vir explícito no body/query (não pode usar JWT="admin")
+
+## Controle de acesso por módulo (entitlements)
+
+Cada empresa contrata um subconjunto de módulos; a API libera apenas o
+contratado. A trava é aplicada por:
+
+- **`@RequiresModule(CompanyModule.X)`** — decorator de classe nos controllers
+  de cada módulo.
+- **`EntitlementGuard`** — guard global (`APP_GUARD`), após o `AuthGuard`. No-op
+  onde não há `@RequiresModule`; onde há, retorna `403` se a empresa não tiver o
+  módulo. **Super admin** (`companyId === 'admin'`) ignora o gate.
+
+O login do worker devolve os `modules` habilitados, e o gate vale igualmente para
+as rotas consumidas pelo app do colaborador (o `companyId` do JWT do worker é
+resolvido pelo `AuthGuard`).
+
+Lookups/parâmetros e endpoints de infraestrutura (auth, company, `/file`,
+`/sync`, etc.) **não** são gateados. Detalhes, mapa módulo→controller e regras de
+retrocompatibilidade em
+[overview/modulos-contratados.md](../overview/modulos-contratados.md).
 
 ## Schema do banco
 

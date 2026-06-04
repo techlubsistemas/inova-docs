@@ -96,6 +96,21 @@ da seguinte forma:
 Endpoints company-scoped que aceitam `companyId` no body/query: `area`, `sector`,
 `equipment`, `material`, `worker`, `service`, `team`, `toolkit`, `cost-center`.
 
+## Módulos contratados (entitlements)
+
+O sistema é comercializado por módulos. Cada empresa contrata um subconjunto de
+funcionalidades (`CADASTROS`, `PLANEJAMENTO`, `ORDENS_SERVICO`, `ANOMALIAS`,
+`DASHBOARD`, `TREINAMENTOS`, `ANALISE_OLEO`) e o sistema libera apenas o que foi
+contratado — em toda a stack.
+
+O backend é a trava efetiva: um `EntitlementGuard` global combinado com o
+decorator `@RequiresModule` bloqueia (`403`) o acesso a controllers de módulos
+não contratados. O frontend (painel e apps) esconde o que não está contratado e
+tolera o `403`. O super admin enxerga tudo.
+
+Detalhes, modelo de dados e mapa módulo→controller:
+[modulos-contratados.md](./modulos-contratados.md).
+
 ## Sincronização Offline-First (apps mobile)
 
 Os apps `inova-app` e `inova-worker-app` operam sem rede. Mecanismo:

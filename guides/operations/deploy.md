@@ -40,6 +40,27 @@ NODE_ENV=production
 3. Build: `npm run build`
 4. Start: `npm run start:prod`
 
+### Dados iniciais (seed de produção)
+
+O seed padrão (`npx prisma db seed`) cria **dados de teste** (empresas Alpha/Beta,
+admins e workers fictícios) e **não deve** rodar em produção.
+
+- `npx prisma migrate reset` **dropa o banco, re-aplica as migrations e roda o
+  seed automaticamente** — use `--skip-seed` se a intenção for um banco limpo
+  sem dados de teste.
+- Para semear apenas os dados reais iniciais (super admin + empresas reais +
+  módulos contratados), use `prisma/seed-production.ts` (script enxuto, sem
+  dados fake, idempotente). A senha do super admin é passada por variável de
+  ambiente; o script recusa rodar com senha placeholder:
+
+  ```bash
+  SEED_SUPER_ADMIN_EMAIL=... SEED_SUPER_ADMIN_PASSWORD=... npx ts-node prisma/seed-production.ts
+  ```
+
+Os módulos contratados de cada empresa também podem ser definidos depois pela
+tela **Empresas** do painel (super admin). Conceito:
+[overview/modulos-contratados.md](../../overview/modulos-contratados.md).
+
 ### Health check
 
 `GET /health` ou similar (a confirmar implementação).

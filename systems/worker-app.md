@@ -49,12 +49,26 @@ Login (CPF + senha temporária)
 
 ```typescript
 // Login: POST /auth/worker/login com { cpf, password }
-// Retorna { access_token, worker }
+// Retorna { access_token, worker } — worker inclui modules[] (módulos contratados)
 // Token guardado em SecureStore + setado em axios.defaults
 
 // First Access: POST /auth/worker/first-access com:
 //   { cpf, tempPassword, newPassword, confirmNewPassword }
 ```
+
+## Controle de acesso por módulo
+
+O login traz os `modules` contratados da empresa, guardados junto com os dados
+do worker no SecureStore. `useAuth().hasModule(m)` expõe a checagem e a home
+condiciona o que aparece:
+
+- atalho de **Treinamentos** → `TREINAMENTOS`;
+- lista de **Ordens de Serviço** → `ORDENS_SERVICO`;
+- botão **Coletar amostra de óleo** (na execução) → `ANALISE_OLEO`.
+
+Sessões antigas, sem `modules` salvos, liberam tudo no app — o backend continua
+sendo a trava (`403`). Mudanças de contrato refletem no próximo login. Detalhes:
+[overview/modulos-contratados.md](../overview/modulos-contratados.md).
 
 **Importante:** `EXPO_PUBLIC_API_URL` **é obrigatório** em builds de produção
 (throw em prod se não definido). Em dev usa fallback `http://localhost:3333`

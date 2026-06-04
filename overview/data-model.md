@@ -32,6 +32,20 @@ Empresa cliente do sistema. Toda entidade company-scoped tem FK para `companyId`
 | businessHoursStart, businessHoursEnd | string `HH:MM` | Horário comercial |
 | lunchBreakStart, lunchBreakEnd | string `HH:MM` | Almoço |
 
+### CompanyEntitlement
+
+Módulos contratados por empresa (uma linha por par empresa+módulo).
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| companyId | uuid FK | parte da PK composta |
+| module | enum `CompanyModule` | `CADASTROS`, `PLANEJAMENTO`, `ORDENS_SERVICO`, `ANOMALIAS`, `DASHBOARD`, `TREINAMENTOS`, `ANALISE_OLEO` |
+| enabled | boolean | Se o módulo está contratado |
+
+PK composta `(companyId, module)`. Empresa **sem nenhuma linha** = todos os
+módulos habilitados (retrocompatível). Ver
+[modulos-contratados.md](./modulos-contratados.md).
+
 ### Area, Sector
 
 Hierarquia organizacional dentro de uma empresa.

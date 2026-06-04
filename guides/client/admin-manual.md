@@ -24,6 +24,9 @@ Este manual cobre o uso do painel desktop para gestão completa da manutenção.
 | **Usuários** | Cadastro de Workers e Administradores |
 | **Parâmetros** | Configurações de lookups (tipos, prioridades, etc.) |
 
+> O menu mostra apenas os itens dos **módulos contratados** pela empresa. Se um
+> módulo não foi contratado, o item correspondente não aparece.
+
 ## Cadastrando um equipamento (passo a passo)
 
 ### Opção A — Cadastro manual completo
@@ -140,11 +143,26 @@ Configurações globais que aparecem em selects em outras telas:
 - **Super admins** veem dropdown de empresa no topo direito. Trocar de empresa
   atualiza todas as listas filtradas.
 
+## Empresas e módulos contratados (super admin)
+
+O sistema é organizado em **módulos** (Cadastros, Planejamento, Ordens de
+Serviço, Anomalias, Dashboard, Treinamentos, Análise de Óleo). Cada empresa
+acessa apenas os módulos que contratou.
+
+1. **Empresas** (menu visível só para super admin)
+2. Selecione a empresa
+3. Marque/desmarque os módulos contratados e salve
+
+O efeito é imediato: o que não está contratado some do menu e fica bloqueado
+para a empresa, no painel e nos apps. (Usuários já logados passam a ver a
+mudança no próximo login.)
+
 ## Problemas comuns
 
 | Problema | Solução |
 |---|---|
 | "companyId obrigatório" | Você é super admin e não selecionou empresa. Escolha no dropdown do header. |
+| Item sumiu do menu / "Módulo não contratado" | A empresa não contratou esse módulo. Ajuste em **Empresas** (super admin). |
 | "CPF já cadastrado" | Outro worker já tem esse CPF (constraint UNIQUE no banco). |
 | Material não aparece em equipamento | Verifique se foi criado na empresa correta (material é company-scoped). |
 | Lookup `Tipo de Equipamento` vazio | Cadastre em Parâmetros → Estrutura → Tipo de Equipamento. |
