@@ -29,6 +29,8 @@ src/modules/
 ├── entitlement/   módulos contratados por empresa (gestão dos entitlements)
 ├── oil-analysis/  coleta e análise de amostras de óleo
 ├── training/      treinamentos (catálogo + execução pelo worker)
+├── academy/       trilhas comerciais, aulas, público, progresso e eventos
+├── s360/          proxy seguro de resultados laboratoriais por obra/empresa
 ├── file/          upload genérico para R2 (POST /file, auth required)
 ├── layout/        área, setor, equipamento, set/subset/cip, lookups operacionais
 │                  (~30 controllers de entidade)

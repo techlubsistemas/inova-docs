@@ -51,6 +51,9 @@ Painel desktop de cadastro, planejamento e relatórios.
 | `/usuarios` | Workers + Administradores (cria + reissue temp password) |
 | `/parametros` | CRUD genérico de 30 lookups (priority, manufacturer, etc.) |
 | `/empresas` | Gestão de empresas e **módulos contratados** por empresa (super admin only) |
+| `/treinamentos` | Treinamentos operacionais obrigatórios por função |
+| `/academia` | Catálogo, conteúdo, público e analytics da Academia Inova |
+| `/analise-oleo/s360` | Resultados laboratoriais e mapeamento obra → empresa |
 | `/configuracoes` | UI estática (sem handlers reais) |
 | `/apk-manager` | Upload de APK (super admin only) |
 
